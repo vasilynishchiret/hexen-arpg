@@ -39,15 +39,22 @@ $missingArt = @($art | Where-Object { -not (Test-Path -LiteralPath (Join-Path (J
 if ($missingArt.Count) {
     & (Join-Path $PSScriptRoot 'generate-standalone-placeholders.ps1') | Out-Null
 }
+$soundNames = @('axe_swing','enemy_attack','enemy_pain','enemy_death')
+$sounds = $soundNames | ForEach-Object { 'sounds/arpg_sfx_' + $_ + '.wav' }
+if (@($sounds | Where-Object { -not (Test-Path -LiteralPath (Join-Path (Join-Path $root 'mod/assets') $_) -PathType Leaf) }).Count) {
+    & (Join-Path $PSScriptRoot 'generate-standalone-sounds.ps1') | Out-Null
+}
 
 $files = @(
     @('IWADINFO', (Join-Path $source 'IWADINFO')),
     @('MAPINFO', (Join-Path $source 'MAPINFO')),
+    @('SNDINFO', (Join-Path $source 'SNDINFO')),
     @('TEXTURES', (Join-Path $source 'TEXTURES')),
     @('zscript.txt', (Join-Path $source 'zscript.txt')),
-    @('zscript/prototype.zs', (Join-Path $source 'zscript/prototype.zs'))
+    @('zscript/prototype.zs', (Join-Path $source 'zscript/prototype.zs')),
+    @('zscript/combat.zs', (Join-Path $source 'zscript/combat.zs'))
 )
-foreach ($relative in $art) {
+foreach ($relative in ($art + $sounds)) {
     $files += ,@(('assets/' + $relative), (Join-Path (Join-Path $root 'mod/assets') $relative))
 }
 foreach ($pair in $files) {

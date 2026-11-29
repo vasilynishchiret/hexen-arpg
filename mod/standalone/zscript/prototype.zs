@@ -15,6 +15,12 @@ class ARPGStandalonePlayer : PlayerPawn
         Player.StartItem "ARPGStandaloneWeapon";
         Player.WeaponSlot 1, "ARPGStandaloneWeapon";
     }
+    int standaloneXP;
+
+    void AddStandaloneXP(int amount)
+    {
+        if (amount > 0) standaloneXP += amount;
+    }
     override void PostBeginPlay()
     {
         Super.PostBeginPlay();
@@ -61,25 +67,36 @@ class ARPGStandaloneWeapon : Weapon
         Weapon.SelectionOrder 100;
         Weapon.SlotNumber 1;
         Weapon.AmmoUse1 0;
-        Tag "Prototype blade";
+        Tag "Training axe";
     }
     States
     {
     Ready:
-        ARWP A 1 A_WeaponReady;
+        ARXA A 1 A_WeaponReady;
         Loop;
     Select:
-        ARWP A 1 A_Raise;
+        ARXA A 1 A_Raise;
         Loop;
     Deselect:
-        ARWP A 1 A_Lower;
+        ARXA A 1 A_Lower;
         Loop;
     Fire:
-        ARWP B 4 A_CustomPunch(15, false, 0, "ARPGStandalonePuff", 96);
-        ARWP A 5;
+        ARXA B 4 Offset(15, 32) A_StartSound("arpg/axe/swing", CHAN_WEAPON);
+        ARXA C 3 Offset(15, 32);
+        ARXA D 2 Offset(15, 32);
+        ARXA D 1 Offset(-5, 70) A_CustomPunch(22, false, 0, "ARPGStandaloneAxePuff", 96);
+        ARXA D 2 Offset(-25, 90);
+        ARXA E 1 Offset(15, 32);
+        ARXA E 2 Offset(10, 54);
+        ARXA E 7 Offset(10, 150);
+        ARXA A 1 Offset(0, 60);
+        ARXA A 1 Offset(0, 52);
+        ARXA A 1 Offset(0, 44);
+        ARXA A 1 Offset(0, 36);
+        ARXA A 1;
         Goto Ready;
     Spawn:
-        ARWP A -1;
+        ARXA A -1;
         Stop;
     }
 }
@@ -118,8 +135,10 @@ class ARPGStandaloneStatusBar : BaseStatusBar
         if (CPlayer == null || CPlayer.mo == null) return;
         let tokens = CPlayer.mo.FindInventory("ARPGStandalonePickup");
         BeginHUD();
-        DrawString(numberFont, String.Format("HP %d  Tokens %d",
-            CPlayer.health, tokens == null ? 0 : tokens.Amount), (8, 8),
+        let hero = ARPGStandalonePlayer(CPlayer.mo);
+        DrawString(numberFont, String.Format("HP %d  XP %d  Tokens %d",
+            CPlayer.health, hero == null ? 0 : hero.standaloneXP,
+            tokens == null ? 0 : tokens.Amount), (8, 8),
             0, Font.CR_GOLD);
     }
 }

@@ -47,12 +47,13 @@ contains metadata only, never reference pixels or an absolute local path.
   Q -1`, `XDeath A`–`K` at 4 and `L -1`, `Ice R5 R1`.
   `EttinMace.Spawn` uses `ETTB M`–`P` for 5 ticks; `Crash` uses `Q5 R5 S-1`.
 
-These state chains describe the **reference timing**. The prototype does not
-spawn an Ettin or use the reference axe as a weapon. The placeholder frames
-and `TEXTURES` mappings are compiled into the standalone package for future
-independent actors; the current blade and one-room gameplay are unchanged.
-Before connecting these frames, implement and test independent AI/weapon
-behavior without inheriting Hexen actors.
+These state chains describe the **reference timing**, not inherited behavior.
+The standalone weapon now selects `ARXA` idle and attack frames with the listed
+tick sequence and its own melee action. `ARPGStandaloneEnemy : Actor` uses the
+`ARET` and `AREB` frames for idle, chase, melee, pain and death. It does not
+inherit or spawn an Ettin. The glow-axe variants and several spare enemy frames
+remain packaged for later use. The placeholder art and frame paths stay stable
+so individual PNGs can be replaced without changing code.
 
 ## Regeneration
 

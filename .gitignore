@@ -18,6 +18,8 @@ maps/
 !mod/standalone/maps/
 !mod/standalone/maps/MAP01.wad
 *.autosave*
+*.backup*
+*.dbs
 mod/assets/textures/sky/
 dist/
 temp/

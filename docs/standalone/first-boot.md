@@ -11,8 +11,9 @@ provide UZDoom; this repository builds its own `HEXEN-ARPG-Standalone.ipk3`.
    builds the IPK3 under `build/standalone/` and finds `uzdoom.exe` or asks you
    to select it.
 3. The prototype opens directly on `MAP01`. Use mouse to look, WASD to move,
-   Space to jump, and primary fire to swing the blade. Approach the ring token
-   to pick it up; its count appears beside HP in the upper left. Press Esc to
+   Space to jump, and primary fire to swing the axe. Defeat the training foe
+   for 25 XP; it has a 50% chance to drop a ring token. Approach tokens to
+   pick them up. HP, XP and token count appear in the upper left. Press Esc to
    open the game menu and quit.
 
 For a specific engine installation, run
@@ -26,28 +27,29 @@ The launcher keeps configuration and saves under
 ## What is connected
 
 The prototype has an original UDMF room, generated wall/floor/ceiling textures,
-an independent player actor, a placeholder blade with a short melee attack,
-one ring-token pickup, a placeholder impact sprite, and a minimal HP/token
-display. The IPK3 contains a generated palette and colour map. Its source is
+an independent player actor, a 24-frame placeholder axe, a 93-frame enemy set
+with chase, melee, pain and death states, one placed training foe, a ring-token
+pickup, four procedural sounds, and a minimal HP/XP/token display. The IPK3
+contains a generated palette and colour map. Its source is
 in `mod/standalone/`; images are in `mod/assets/`. The build script lists every
 included source explicitly. See [resource-map.md](resource-map.md).
 
 The editable UDMF map is `mod/standalone/maps/MAP01.wad`. See the
 [UDB workflow](udb-workflow.md) for the edit → save → build → play cycle.
-Additional technical axe and Ettin placeholder frames are packaged as
-unselected planning assets; the prototype does not use a Hexen monster or
-weapon. See [animations.md](animations.md).
+The axe and enemy use independently drawn frames and ZScript classes. Some
+prepared frames remain unused until later animations are designed. See
+[animations.md](animations.md).
 
-The weapon, player sprite, ring, effects, and environment art are geometric
-placeholders. There is no monster, soundtrack, sound design, campaign,
-inventory, or progression system here. Engine-supplied menu and console UI
+The weapon, enemy, player sprite, ring, effects, and environment art are
+geometric placeholders. There is no soundtrack, campaign, full inventory, or
+level progression system here; XP is a visible counter only. Engine-supplied menu and console UI
 remain while dedicated UI is developed; engine resources are not bundled in
 the IPK3.
 
 ## Next migration steps
 
 Move the original ARPG systems in small, separately tested stages: player
-stats and XP; two mana channels and gems; inventory and equipment; weapon
+stats and level progression; two mana channels and gems; inventory and equipment; weapon
 slots and abilities; affixes and item upgrades. Each transferred system must
 replace any Hexen class, sprite, sound, texture, map, UI, and name dependency
 with original content or a licensed standalone-compatible dependency. This

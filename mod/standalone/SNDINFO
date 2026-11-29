@@ -1,0 +1,4 @@
+arpg/axe/swing assets/sounds/arpg_sfx_axe_swing.wav
+arpg/enemy/attack assets/sounds/arpg_sfx_enemy_attack.wav
+arpg/enemy/pain assets/sounds/arpg_sfx_enemy_pain.wav
+arpg/enemy/death assets/sounds/arpg_sfx_enemy_death.wav

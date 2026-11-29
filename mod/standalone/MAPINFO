@@ -16,8 +16,14 @@ episode MAP01
     name = "Standalone Prototype"
 }
 
+DoomEdNums
+{
+    16000 = "ARPGStandaloneEnemy"
+}
+
 skill prototype
 {
     name = "Prototype"
+    SpawnFilter = Normal
     defaultskill
 }

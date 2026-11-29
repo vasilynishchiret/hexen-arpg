@@ -29,10 +29,12 @@ until UDB adds optional map support lumps. It contains no commercial IWAD data.
    `ARFLOOR` for floors and `ARCEIL` for ceilings. The prototype player start
    is DoomEdNum 1 at `(0, 0)`; keep at least one valid start. New textures must
    first be added to `mod/assets/`, `mod/standalone/TEXTURES` and the build
-   asset list. Add new actor DoomEdNums in standalone ZScript and rebuild
-   before expecting UDB to show them.
+   asset list. Map new actor DoomEdNums in standalone `MAPINFO` and rebuild
+   before expecting UDB to show them. The training foe uses DoomEdNum `16000`,
+   mapped to `ARPGStandaloneEnemy` in standalone `MAPINFO`; one is already
+   placed near `(128, 0)` on `MAP01`.
 5. **Save** in UDB to the same `MAP01.wad`. Close the editor before rebuilding
-   if it holds the WAD open. Keep UDB backups outside Git; `*.bak` is ignored.
+   if it holds the WAD open. UDB backups and editor state are ignored by Git.
 6. Run `tools/build-standalone.ps1`, then
    `tools/test-standalone-package.ps1`. The package test compares the map WAD
    bytes in the IPK3 with the saved editable source.
@@ -46,6 +48,6 @@ verify its selected game configuration and the IPK3 resource instead of adding
 a commercial WAD to the project.
 
 The map and resource opened successfully in UDB R4336 in the UZDoom UDMF
-profile. An actual geometry edit, save, rebuild, and visual confirmation in the
-game remains a manual verification step; no editor change was inferred from
-merely opening the map.
+profile. The owner subsequently confirmed an edit, save, rebuild and visual
+check of the room geometry. Combat placement and behavior should be checked
+again in the editor and game after this update.
