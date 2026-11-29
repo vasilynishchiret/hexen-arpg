@@ -1,4 +1,5 @@
 version "5.0"
 
+#include "zscript/progression.zs"
 #include "zscript/prototype.zs"
 #include "zscript/combat.zs"

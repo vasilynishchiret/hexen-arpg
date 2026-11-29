@@ -51,6 +51,7 @@ $files = @(
     @('SNDINFO', (Join-Path $source 'SNDINFO')),
     @('TEXTURES', (Join-Path $source 'TEXTURES')),
     @('zscript.txt', (Join-Path $source 'zscript.txt')),
+    @('zscript/progression.zs', (Join-Path $source 'zscript/progression.zs')),
     @('zscript/prototype.zs', (Join-Path $source 'zscript/prototype.zs')),
     @('zscript/combat.zs', (Join-Path $source 'zscript/combat.zs'))
 )

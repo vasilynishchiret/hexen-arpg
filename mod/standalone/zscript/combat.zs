@@ -53,7 +53,8 @@ class ARPGStandaloneEnemy : Actor
         rewarded = true;
         let hero = ARPGStandalonePlayer(lastPlayer);
         if (hero == null) return;
-        hero.AddStandaloneXP(25);
+        hero.AddStandaloneXP(ARPGStandaloneBalance.ENEMY_XP);
+        hero.GiveInventory("ARPGStandaloneMana2", ARPGStandaloneBalance.GREEN_MANA_PER_KILL);
         if (random[StandaloneDrop](0, 1) == 0)
             Actor.Spawn("ARPGStandalonePickup", Pos);
     }

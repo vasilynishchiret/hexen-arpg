@@ -29,7 +29,7 @@ if (Test-Path -LiteralPath $overlay) { Remove-Item -LiteralPath $overlay -Force 
 $zip = [IO.Compression.ZipFile]::Open($overlay, [IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($pair in @(
-        @('zscript.txt', (Join-Path $PSScriptRoot 'standalone-combat-smoke.zs')),
+        @('zscript.txt', (Join-Path $PSScriptRoot 'standalone-progression-smoke.zs')),
         @('MAPINFO', $null)
     )) {
         $entry = $zip.CreateEntry($pair[0])

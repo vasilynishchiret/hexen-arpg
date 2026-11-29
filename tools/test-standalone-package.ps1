@@ -8,7 +8,7 @@ $package = Join-Path $root 'build/standalone/HEXEN-ARPG-Standalone.ipk3'
 if (-not (Test-Path -LiteralPath $package -PathType Leaf)) { throw 'Build standalone before running package audit.' }
 $frames = @(Import-Csv (Join-Path $root 'docs/standalone/animation-frames.csv'))
 if ($frames.Count -ne 117) { throw "Unexpected animation count: $($frames.Count)" }
-$expected = @('IWADINFO','MAPINFO','SNDINFO','TEXTURES','zscript.txt','zscript/prototype.zs','zscript/combat.zs',
+$expected = @('IWADINFO','MAPINFO','SNDINFO','TEXTURES','zscript.txt','zscript/progression.zs','zscript/prototype.zs','zscript/combat.zs',
     'maps/MAP01.wad','PLAYPAL','COLORMAP','docs/LICENSE','docs/RIGHTS.md','docs/ORIGINAL-CONTENT.md')
 $expected += @('sprites/weapons/arpg_wp_cleric_sword_idle_a.png','sprites/weapons/arpg_wp_cleric_sword_attack_a.png',
     'sprites/items/arpg_it_chest_common_a.png','sprites/items/arpg_it_ring_common_a.png',

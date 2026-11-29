@@ -2,6 +2,7 @@ GameInfo
 {
     PlayerClasses = "ARPGStandalonePlayer"
     StatusBarClass = "ARPGStandaloneStatusBar"
+    AddEventHandlers = "ARPGStandaloneManaRegen"
 }
 
 map MAP01 "First Room"
